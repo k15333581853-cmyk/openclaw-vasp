@@ -1,0 +1,25 @@
+# MCP 注册模板：将占位路径替换为实际绝对路径，再合并到客户端配置。
+# 不含 SSH 密码、令牌或本机私有连接参数，不自动覆盖现有注册。
+[mcp_servers.matplotlib]
+# 服务专属环境；旧环境只作显式回退（MATPLOTLIB_MCP_ENV / MATPLOTLIB_MCP_PYTHON）
+command = "/ABS/vasp-research-agent/linux/mcp/matplotlib/.venv/bin/python"
+args = ["/ABS/vasp-research-agent/linux/mcp/matplotlib/server.py"]
+[mcp_servers.matplotlib.env]
+MPLBACKEND = "Agg"
+MPL_MCP_OUTPUT_DIR = "/ABS/LOCAL_STATE/matplotlib/output"
+
+[mcp_servers.vesta]
+# 服务专属环境；旧环境只作显式回退（VESTA_MCP_ENV / VESTA_MCP_PYTHON）
+command = "/ABS/vasp-research-agent/linux/mcp/vesta/.venv/bin/python"
+args = ["/ABS/vasp-research-agent/linux/mcp/vesta/server.py"]
+
+# 独立只读查询服务；复用已安装 MCP SDK 的 Matplotlib 环境，不修改绘图服务。
+[mcp_servers.vasp_query]
+command = "/ABS/vasp-research-agent/linux/mcp/matplotlib/.venv/bin/python"
+args = ["/ABS/vasp-research-agent/linux/mcp/query/server.py"]
+
+# 诊断与结果分析：只调用明确 run 的已有业务函数，不暴露提交/取消/删除。
+# 复用 Matplotlib 环境中的 MCP SDK，不新增依赖环境。
+[mcp_servers.vasp_analysis]
+command = "/ABS/vasp-research-agent/linux/mcp/matplotlib/.venv/bin/python"
+args = ["/ABS/vasp-research-agent/linux/mcp/analysis/server.py"]

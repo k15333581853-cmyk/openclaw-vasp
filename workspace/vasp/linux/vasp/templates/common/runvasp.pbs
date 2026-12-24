@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N vasp-test
+#PBS -l nodes=1:ppn=120
+#PBS -j n
+#PBS -e batch.err
+#PBS -o batch.out
+
+ulimit -s unlimited
+export OMP_NUM_THREADS=1
+
+
+cd $PBS_O_WORKDIR
+NP=`cat $PBS_NODEFILE|wc -l`
+EXEC=/public/apps/vasp.5.4.4/bin/vasp_std
+mpirun -np $NP $EXEC > vasp.out

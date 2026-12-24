@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Interactively clear a VASP project stop fence; reject piped/model calls."""
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "linux"), str(ROOT / "linux/vasp")]
+from core import project, task_control
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("用法: vasp-enable-project <项目名>", file=sys.stderr)
+        return 2
+    project_id = sys.argv[1]
+    project.load(project_id)
+    if not sys.stdin.isatty():
+        print("拒绝：解除停止围栏必须在真实交互终端中确认。", file=sys.stderr)
+        return 3
+    typed = input(f"输入项目名 {project_id} 以解除停止围栏: ").strip()
+    if typed != project_id:
+        print("项目名不匹配，未修改。", file=sys.stderr)
+        return 4
+    state = task_control.set_enabled(project_id, True)
+    print(f"已开放项目 {project_id}；generation={state['generation']}。未提交或恢复任何计算。")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

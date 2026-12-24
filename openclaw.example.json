@@ -1,0 +1,106 @@
+{
+  "agents": {
+    "entries": {
+      "vasp": {
+        "name": "VASP",
+        "workspace": "/home/YOUR_USER/.openclaw/workspace/vasp",
+        "agentDir": "/home/YOUR_USER/.openclaw/agents/vasp/agent",
+        "identity": {
+          "name": "VASP"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "vasp_project_query": {
+        "command": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+        "args": [
+          "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/query/server.py"
+        ],
+        "env": {
+          "VASP_QUERY_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_ANALYSIS_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_MCP_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "MATPLOTLIB_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+          "VESTA_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/vesta/.venv/bin/python",
+          "MATPLOTLIB_MCP_BASE_SERVER": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/generic/server.py",
+          "MPLBACKEND": "Agg",
+          "MPL_MCP_OUTPUT_DIR": "/home/YOUR_USER/.local/state/vasp-research-agent/matplotlib/output"
+        },
+        "cwd": "/home/YOUR_USER/.openclaw/workspace/vasp",
+        "requestTimeoutMs": 300000,
+        "connectionTimeoutMs": 30000
+      },
+      "vasp_project_analysis": {
+        "command": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+        "args": [
+          "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/analysis/server.py"
+        ],
+        "env": {
+          "VASP_QUERY_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_ANALYSIS_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_MCP_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "MATPLOTLIB_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+          "VESTA_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/vesta/.venv/bin/python",
+          "MATPLOTLIB_MCP_BASE_SERVER": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/generic/server.py",
+          "MPLBACKEND": "Agg",
+          "MPL_MCP_OUTPUT_DIR": "/home/YOUR_USER/.local/state/vasp-research-agent/matplotlib/output"
+        },
+        "cwd": "/home/YOUR_USER/.openclaw/workspace/vasp",
+        "requestTimeoutMs": 300000,
+        "connectionTimeoutMs": 30000
+      },
+      "vasp_project_matplotlib": {
+        "command": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+        "args": [
+          "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/server.py"
+        ],
+        "env": {
+          "VASP_QUERY_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_ANALYSIS_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_MCP_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "MATPLOTLIB_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+          "VESTA_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/vesta/.venv/bin/python",
+          "MATPLOTLIB_MCP_BASE_SERVER": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/generic/server.py",
+          "MPLBACKEND": "Agg",
+          "MPL_MCP_OUTPUT_DIR": "/home/YOUR_USER/.local/state/vasp-research-agent/matplotlib/output"
+        },
+        "cwd": "/home/YOUR_USER/.openclaw/workspace/vasp",
+        "requestTimeoutMs": 300000,
+        "connectionTimeoutMs": 30000
+      },
+      "vasp_project_vesta": {
+        "command": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/vesta/.venv/bin/python",
+        "args": [
+          "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/vesta/server.py"
+        ],
+        "env": {
+          "VASP_QUERY_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_ANALYSIS_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "VASP_MCP_WORKSPACES_ROOT": "/home/YOUR_USER/.openclaw/workspace/vasp/workspaces",
+          "MATPLOTLIB_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/.venv/bin/python",
+          "VESTA_MCP_PYTHON": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/vesta/.venv/bin/python",
+          "MATPLOTLIB_MCP_BASE_SERVER": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/mcp/matplotlib/generic/server.py",
+          "MPLBACKEND": "Agg",
+          "MPL_MCP_OUTPUT_DIR": "/home/YOUR_USER/.local/state/vasp-research-agent/matplotlib/output"
+        },
+        "cwd": "/home/YOUR_USER/.openclaw/workspace/vasp",
+        "requestTimeoutMs": 300000,
+        "connectionTimeoutMs": 30000
+      },
+      "structure-modeling": {
+        "command": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/bin/vasp-modeling-mcp",
+        "cwd": "/home/YOUR_USER/.openclaw/workspace/vasp",
+        "requestTimeoutMs": 120000
+      }
+    }
+  },
+  "skills": {
+    "workshop": {
+      "autonomous": {
+        "mode": "off"
+      }
+    }
+  }
+}

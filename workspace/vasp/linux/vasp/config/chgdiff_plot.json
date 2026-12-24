@@ -1,0 +1,26 @@
+{
+  "renderer": "VESTA MCP",
+  "isovalue_mode": "vesta_native_default",
+  "isovalue_note": "等值面阈值由 VESTA 原生自动选择，程序不写入固定阈值；单位约定与取值方式见 linux/vasp/CHGDIFF_THRESHOLD.md",
+  "color_scheme": "VESTA native yellow/cyan",
+  "positive": {
+    "meaning": "electron accumulation",
+    "color": "yellow"
+  },
+  "negative": {
+    "meaning": "electron depletion",
+    "color": "cyan"
+  },
+  "export_scale": 6,
+  "show_unit_cell": false,
+  "show_compass": false,
+  "layout": {
+    "adaptive": true,
+    "target_occupancy": 0.8,
+    "accepted_occupancy": [
+      0.76,
+      0.84
+    ],
+    "minimum_margin": 0.07
+  }
+}

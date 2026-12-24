@@ -1,0 +1,24 @@
+# Bader charge analysis settings
+# VASP run with LAECHG=.TRUE. writes AECCAR0/AECCAR2/CHGCAR for Bader
+SYSTEM = {system_title}
+ENCUT = {encut}
+PREC = Normal
+LREAL = Auto
+EDIFF = 1E-5
+
+# Bader-specific: write core charge density files
+LAECHG = .TRUE.
+LCHARG = .TRUE.
+LWAVE = .FALSE.
+
+# FFT grid (must match 04_chgdiff)
+NGXF = {shared_ngxf}
+NGYF = {shared_ngyf}
+NGZF = {shared_ngzf}
+
+# vdW
+IVDW = {vdw_IVDW}
+
+# Parallel
+NCORE = {pbs_ncore}
+KPAR = {pbs_kpar}

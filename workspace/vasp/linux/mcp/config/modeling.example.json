@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "structure_modeling": {
+      "command": "/home/YOUR_USER/.openclaw/workspace/vasp/linux/bin/vasp-modeling-mcp",
+      "args": []
+    }
+  }
+}

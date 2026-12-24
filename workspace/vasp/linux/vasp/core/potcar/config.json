@@ -1,0 +1,5 @@
+{
+    "potcar_dir": "/public/home/YOUR_ACCOUNT/APP/qvasp-v2.22/potpaw54/potpaw_PBE/PAW_GGA_PBE",
+    "functional": "PBE",
+    "structure": "{potcar_dir}/{element}/POTCAR"
+}

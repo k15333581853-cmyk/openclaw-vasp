@@ -1,0 +1,10 @@
+{
+  "host": "YOUR_JUMPSERVER_HOST",
+  "port": 2222,
+  "username": "YOUR_JUMPSERVER_USER",
+  "key_filename": "~/.ssh/YOUR_PRIVATE_KEY",
+  "asset_id": 1,
+  "account_id": 2,
+  "target_password": null,
+  "remote_dir": "/public/home/YOUR_ACCOUNT"
+}

@@ -1,0 +1,6 @@
+{
+  "default_energy_range_eV": [-3.0, 3.0],
+  "full_range_companion": true,
+  "y_padding_fraction": 0.08,
+  "description": "Default focus around EF; full-range companion preserves visibility of remote peaks. Y limits use data in the displayed energy window, without clipping peaks."
+}

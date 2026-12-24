@@ -1,0 +1,33 @@
+#!/bin/bash
+set -e
+ROOT="$(cd -- "$(dirname -- "$(readlink -f -- "$0")")/../.." && pwd)"
+export PATH="$ROOT/.venv/bin:$PATH"
+command_name="$(basename -- "$0")"
+case "$command_name" in
+ server) script=server_sync.py ;;
+ s_ls) script=server_sync.py; set -- list "$@" ;;
+ s_status) script=server_sync.py; set -- status "$@" ;;
+ s_get) script=server_sync.py; set -- download "$@" ;;
+ s_put) script=server_sync.py; set -- upload "$@" ;;
+ s_run) script=server_sync.py; set -- exec "$@" ;;
+ s_shell) script=server_sync.py; set -- shell "$@" ;;
+ s_help) script=server_sync.py; set -- --help "$@" ;;
+ s_vasp_go) script=vasp/cli/vasp_go.py ;;
+ s_vasp_prep) script=vasp/stages/opt.py ;;
+ s_vasp_static) script=vasp/cli/static.py ;;
+ s_vasp_dos) script=vasp/cli/dos.py ;;
+ s_vasp_elf) script=vasp/cli/elf.py ;;
+ s_vasp_cohp) script=vasp/cli/cohp.py ;;
+ s_vasp_band) script=vasp/cli/band.py ;;
+ s_vasp_chgdiff) script=vasp/cli/chgdiff.py ;;
+ s_vasp_bader) script=vasp/cli/bader.py ;;
+ s_vasp_new) script=vasp/remote/vasp_new.py ;;
+ s_vasp_status) script=vasp/remote/vasp_status.py ;;
+ s_vasp_tail) script=vasp/remote/vasp_tail.py ;;
+ s_vasp_watch) script=vasp/remote/vasp_watch.py ;;
+ s_vasp_query) script=vasp/cli/query.py ;;
+ s_vasp_potcar) script=vasp/core/potcar/gen_potcar.py ;;
+ s_cif2poscar) script=vasp/core/cif2poscar.py ;;
+ *) echo "请使用 s_status、s_vasp_go 等命令" >&2; exit 2 ;;
+esac
+exec "$ROOT/.venv/bin/python" "$ROOT/linux/$script" "$@"

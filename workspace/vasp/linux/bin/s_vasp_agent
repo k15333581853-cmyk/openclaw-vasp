@@ -1,0 +1,6 @@
+#!/bin/bash
+set -e
+ROOT="$(cd -- "$(dirname -- "$(readlink -f -- "$0")")/../.." && pwd)"
+# Resolve the already owned MCP environment; do not install into the VASP env.
+PYTHON="$("$ROOT/.venv/bin/python" -c 'import sys;sys.path.insert(0,sys.argv[1]);from core.service_env import service_python;print(service_python("matplotlib"))' "$ROOT/linux/vasp")"
+exec "$PYTHON" "$ROOT/linux/vasp/cli/agent.py" "$@"

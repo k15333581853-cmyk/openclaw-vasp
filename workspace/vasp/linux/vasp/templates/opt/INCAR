@@ -1,0 +1,31 @@
+# 基本参数
+SYSTEM = Graphdiyne
+ISTART = 0          # 从头开始计算
+ICHARG = 2          # 提供初始电荷密度
+ENCUT = 480         # 平面波截断能（单位：eV，根据体系调整）
+PREC = Normal       # 计算精度
+LREAL = Auto        # 使用投影算符方法计算PAW赝势
+
+# 电子自洽场计算参数
+ISMEAR = 0          # 使用高斯展宽
+SIGMA = 0.05        # 展宽参数
+ALGO = Fast         # 电子迭代算法
+NELM = 100          # 最大电子迭代步数
+NELMIN = 4          # 最小电子迭代步数
+EDIFF = 1E-5        # 电子自洽场计算的收敛精度
+
+# 离子动力学参数（几何优化）
+IBRION = 2          # 使用共轭梯度方法进行离子动力学
+ISIF = 2            # 优化离子位置和体积
+POTIM = 0.2        # 离子运动时间步长
+EDIFFG = -0.01      # 几何优化的收敛精度
+NSW = 120
+MAGMOM = 72*0.0 1*2.0
+ISPIN = 2
+LORBIT = 11
+#LASPH = .TRUE.
+# 平行化参数
+NCORE = 8          # 根据计算资源调整
+KPAR = 4
+
+IVDW = 11

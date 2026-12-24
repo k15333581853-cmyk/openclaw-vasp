@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -N lobster
+#PBS -l nodes=1:ppn=1
+#PBS -j n
+#PBS -e batch.err
+#PBS -o batch.out
+
+cd $PBS_O_WORKDIR
+export PATH=/public/home/YOUR_ACCOUNT/APP/lobster-5.1.1:$PATH
+lobster-5.1.1 > lobster.out

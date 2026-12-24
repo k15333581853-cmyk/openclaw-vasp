@@ -1,0 +1,60 @@
+VASP Research Agent 目录存放规则
+更新：2026-10-25；本项目由原已测业务摘选，原项目保持原位。
+
+一、工具与数据分离
+linux/bin 为本项目命令；linux/vasp 为科学业务；linux/mcp 为四类服务；linux/docs 为统一说明。
+workspaces 只存源结构、计算输入输出、项目/run 元数据及 run 日志。禁止生成阶段 README 或通用工具文件。
+
+二、代码职责
+cli：交互；core：项目、run、来源、结构和 Agent 公共能力；stages：阶段输入准备。
+remote：连接后的提交、监控、恢复、取消、同步；postprocess：提取、分析、绘图。
+postprocess 内保留 extractors/analysis/plotters/backends 分类，service.py 为统一后处理入口。
+templates：计算模板；config：非敏感配置；tests：自动测试。
+MCP 的 query/analysis/matplotlib/vesta 分别保留职责。客户端注册模板放 linux/mcp/config。
+
+三、计算项目目录
+workspaces/<项目>/project.json
+00_source/
+01_opt/run-NNN/
+02_static/run-NNN/
+03_bader/run-NNN/
+04_chgdiff/{combined,substrate,adsorbate}/run-NNN/
+05_dos/run-NNN/
+06_band/run-NNN/
+07_elf/run-NNN/
+08_cohp/{01_singlepoint,02_singlepoint,03_cohp}/run-NNN/
+90_custom/ 与 99_archive/ 沿用现有 run 公共规则；本次不纳入未实现的 custom 工具入口。
+每个 run：input/、output/、.run/run.json、.run/logs/。
+不新建根部 logs/ 或 run.json。每次独立计算分配新 run，不覆盖旧 run 或上游。
+
+四、来源与远端
+明确记录上游项目、阶段、分支和 run，不把同编号自动当成同来源。
+本地与远端保留现有项目/阶段/run 对应规则。远端 PBS 按原逻辑在 run 根部运行，不为整理本地代码移动远端数据。
+默认远端基路径和 POTCAR 库路径保留原部署值，实际操作前必须核对自己的配置。
+本次不复制或绑定旧工作区、不迁移远端目录、不提交/取消计算。
+
+五、后处理归属
+Bader 报告归 output/analysis/analysis-NNN。
+DOS/Band 数据归 output/vaspkit/<批次>，图片归 output/plots/<类别>/<批次>/plot-NNN。
+ELF/CHGDIFF 原生图归原有 output/vesta 结构；COHP 归第三步 run 的 output。
+日志、参数、工具回执归同 run 的 .run/logs；不为每个导出重复复制大原始文件。
+DOS 近费米图在文件名标注真实范围，完整范围图保留 full；上/下自旋和轨道规则继续沿用。
+ELF 采用 VESTA 原生二维切片，右切片比左色标略矮，目标高度比 0.93，验收 0.91–0.95，居中且有白色间距。
+差分电荷使用 VESTA 原生黄/青色，不伪造已应用的等值阈值。模板不接收运行结果回写。
+
+六、环境、凭据和记录
+项目、Matplotlib MCP、VESTA MCP 各自建立新的 .venv，不复制旧环境。
+私有配置归 ~/.config/vasp-research-agent，Agent 任务归 ~/.local/state/vasp-research-agent/agent。
+通用试画归用户状态目录；原生编译缓存归 ~/.cache/vasp-research-agent，不混入计算数据。
+VESTA 软件和运行库仍是外部安装依赖，不复制到项目。新命令只安装在本项目 linux/bin。
+通用文档集中 linux/docs/{project,vasp,mcp,server}。历史备份和迁移资料留原项目。
+
+七、项目建模结果与计算目录并列（用户确认，2026-11-02）
+参考库继续使用 ~/.local/share/vasp-research-agent/structures，保留常用与收集 CIF 分组。
+新建、导入或从 MP 下载用于建模的结果归本项目 models/<材料名>/run-NNN/{input,output,.run}，与 workspaces/ 并列。
+input 保存明确来源；output 放 POSCAR、<材料名>.cif、结构 JSON、预览、检查；.run/run.json 与 .run/logs 保存编号、来源、参数、哈希和日志。
+同名材料追加独立 run，不覆盖历史模型；结构 UUID 保持为接口身份，材料名/run 为可读目录身份。全局分配锁和迁移清单归 models/.run/logs。
+不自动将新结果写回参考库；不自动创建计算项目或提交。计算使用时明确选择材料名/run/UUID，将 POSCAR 复制至新计算 run/input，记录来源及哈希。
+代码、环境、注册模板、测试和通用说明仍归 linux 对应职责；models 不放 README、工具或参数模板。工作区原有科学规则和远端计算目录不变。
+
+用户最新确认（2026-11-02，覆盖此前项目根 models 方案）：建模数据统一放 workspaces/00_models/<材料名>/run-NNN/{input,output,.run}，00_ 前缀便于在工作区目录列表中置顶；计算项目与 00_models 同级。00_models 不作为计算项目，不创建 project.json。工具/测试/通用说明仍在 linux，参考 CIF 分组和私有配置位置不变。

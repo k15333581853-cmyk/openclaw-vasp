@@ -1,0 +1,16 @@
+{
+  "protocol": "chat_completions",
+  "base_url": "https://example.invalid/v1",
+  "model": "YOUR_MODEL",
+  "api_key_env": "VASP_AGENT_API_KEY",
+  "api_key_file": "~/.config/vasp-research-agent/api_key",
+  "reasoning_effort": "low",
+  "max_completion_tokens": 4096,
+  "model_timeout_seconds": 60,
+  "tool_timeout_seconds": 240,
+  "max_steps": 12,
+  "max_tool_calls": 24,
+  "max_context_chars": 180000,
+  "tool_context_chars": 22000,
+  "extraction_validated": false
+}

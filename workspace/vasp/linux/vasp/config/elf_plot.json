@@ -1,0 +1,18 @@
+{
+  "mode": "vesta_2d_native",
+  "layout": {
+    "colorbar_side": "left",
+    "colorbar_height": "slightly_taller_than_slice",
+    "vertical_alignment": "slice_centered_with_small_top_and_bottom_inset",
+    "gap": "visible_white_space",
+    "preserve_lattice_aspect": true,
+    "window_width": 1823,
+    "window_height": 1000,
+    "fit_to_screen": true,
+    "zoom_out_steps": 2,
+    "zoom_out_percent": 10,
+    "target_slice_to_colorbar_height_ratio": 0.93
+  },
+  "validation": "Inspect the exported image; do not accept the old tall-colorbar layout.",
+  "reference": "User-provided VESTA 2D Data Display screenshot, 2026-10-18"
+}
